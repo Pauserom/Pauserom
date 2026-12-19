@@ -93,6 +93,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="msg" role="status">Vi har fått svarene deres og tar kontakt.</div>
 <p style="margin-top:18px"><a href="./" style="color:var(--acc);font-weight:700">Se videoene om Pauserom igjen</a></p>
 </section>
+<p style="font-size:13px;color:var(--mut);margin-top:28px">Vi registrerer om lenken fra e-posten er åpnet, for å vite om informasjonen nådde frem.</p>
 </div>
 
 <script>
@@ -104,14 +105,17 @@ const $ = (id) => document.getElementById(id);
 const show = (id) => ['ja', 'skjema', 'takk'].forEach((s) => $(s).classList.toggle('hide', s !== id));
 const post = (data) => fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ k: k }, data)) }).then((r) => r.json());
 
-show(q.get('s') === 'ja' ? 'ja' : 'skjema');
+const hendelse = (h) => post({ type: 'hendelse', h: h }).catch(() => {});
+let skjemaLogget = false;
+const visSkjema = () => { show('skjema'); if (!skjemaLogget && k) { skjemaLogget = true; hendelse('skjema'); } };
+if (q.get('s') === 'ja') show('ja'); else visSkjema();
 if (k) {
   fetch(SCRIPT_URL + '?k=' + encodeURIComponent(k)).then((r) => r.json()).then((d) => {
     if (d && d.klinikk) { if (!$('klinikk').value) $('klinikk').value = d.klinikk; $('jaH').textContent = 'Takk for interessen, ' + d.klinikk + '!'; }
   }).catch(() => {});
   if (q.get('s') === 'ja') post({ type: 'interesse' }).catch(() => {});
 }
-$('tilSkjema').addEventListener('click', () => { show('skjema'); history.replaceState(null, '', '?k=' + encodeURIComponent(k) + '&s=skjema'); scrollTo(0, 0); });
+$('tilSkjema').addEventListener('click', () => { visSkjema(); history.replaceState(null, '', '?k=' + encodeURIComponent(k) + '&s=skjema'); scrollTo(0, 0); });
 
 const val = (n) => { const e = document.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ''; };
 const needPhone = () => val('test').indexOf('Ja') === 0;
