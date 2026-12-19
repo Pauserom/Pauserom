@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pauserom – svar</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#F6F3EE;--card:#FFFFFF;--ink:#1F2421;--mut:#5E645F;--line:#E4DED3;--acc:#2F6B4F;--err:#B3261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 48px}
+header{display:flex;align-items:center;gap:10px;padding:20px 0}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+header b{font-size:21px;font-weight:800}
+header span{margin-left:auto;font-size:14px;font-weight:700;color:var(--acc);text-align:right}
+h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:6px 0 10px;font-weight:800}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;border:1px solid var(--acc)}
+.btn.fill{background:var(--acc);color:#FFFFFF}.btn.line{background:#FFFFFF;color:var(--acc)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8FCBA9;outline-offset:2px}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend,label.q{display:block;font-weight:800;font-size:17px;margin-bottom:8px;padding:0}
+.hint{font-weight:600;color:var(--mut);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:#FFFFFF;cursor:pointer;font-size:15px;font-weight:700}
+.opts input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.opts label:has(input:checked){border-color:var(--acc);background:#EEF3EF}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FFFFFF;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.sens{font-size:13px;color:var(--mut);margin-top:6px}
+.err{display:none;color:var(--err);font-size:14px;font-weight:700;margin-top:6px}
+.bad .err{display:block}.bad input,.bad textarea{border-color:var(--err)}
+.bar{height:4px;border-radius:2px;background:#E4DED3;overflow:hidden;margin-bottom:8px;visibility:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width 6s cubic-bezier(.1,.7,.2,1)}
+.busy .bar{visibility:visible}.busy .bar i{width:92%}
+.hide{display:none!important}
+.msg{background:#EEF3EF;border-radius:16px;padding:16px 18px;color:#24503B;font-weight:700}
+.fail{background:#FBEDEA;color:#8A2B24}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"></path></svg></span><b>Pauserom</b><span>En app laget for tannklinikker</span></header>
+
+<section id="ja" class="hide">
+<h1 id="jaH">Takk for interessen!</h1>
+<p>Vi har notert at dere vil høre mer. Vi tar kontakt når den første versjonen er klar til å testes.</p>
+<div class="card">
+<p style="font-weight:700">Vil dere påvirke hva vi lager først? Det tar ca. 2 minutter.</p>
+<button type="button" class="btn fill" id="tilSkjema">Fortell oss hva dere trenger</button>
+</div>
+<p style="margin-top:18px"><a href="./" style="color:var(--acc);font-weight:700">Se videoene om Pauserom igjen</a></p>
+</section>
+
+<section id="skjema" class="hide">
+<h1>Fortell oss hva dere trenger</h1>
+<p style="color:var(--mut)">Svarene går bare til oss, og er med på å bestemme hvilke funksjoner som kommer først.</p>
+<form id="f" novalidate>
+<fieldset id="q-klinikk"><label class="q" for="klinikk">Klinikkens navn</label><input type="text" id="klinikk" name="klinikk" autocomplete="organization"><div class="err">Skriv navnet på klinikken.</div></fieldset>
+
+<fieldset id="q-ansatte"><legend>Hvor mange ansatte er dere?</legend><div class="opts">
+<label><input type="radio" name="ansatte" value="1–5">1–5</label><label><input type="radio" name="ansatte" value="6–10">6–10</label><label><input type="radio" name="ansatte" value="11–20">11–20</label><label><input type="radio" name="ansatte" value="Flere enn 20">Flere enn 20</label></div></fieldset>
+
+<fieldset id="q-bruker"><legend>Hva bruker dere i dag til beskjeder mellom de ansatte?</legend><div class="opts">
+<label><input type="radio" name="bruker" value="Egen app for ansatte">Egen app for ansatte</label><label><input type="radio" name="bruker" value="SMS">SMS</label><label><input type="radio" name="bruker" value="Messenger eller WhatsApp">Messenger eller WhatsApp</label><label><input type="radio" name="bruker" value="E-post">E-post</label><label><input type="radio" name="bruker" value="Annet">Annet</label></div>
+<input type="text" id="appnavn" name="appnavn" placeholder="Navn på appen eller systemet (valgfritt)" style="margin-top:10px"></fieldset>
+
+<fieldset id="q-pris"><legend>Omtrent hva betaler dere for dette per år? <span class="hint">(valgfritt)</span></legend><div class="opts">
+<label><input type="radio" name="pris" value="Ingenting">Ingenting</label><label><input type="radio" name="pris" value="Under 5 000 kr">Under 5 000 kr</label><label><input type="radio" name="pris" value="5 000–10 000 kr">5 000–10 000 kr</label><label><input type="radio" name="pris" value="10 000–20 000 kr">10 000–20 000 kr</label><label><input type="radio" name="pris" value="Over 20 000 kr">Over 20 000 kr</label><label><input type="radio" name="pris" value="Vil ikke oppgi">Vil ikke oppgi</label></div></fieldset>
+
+<fieldset id="q-tid"><label class="q" for="tid">Hva tar mest tid av administrasjonen hos dere?</label><textarea id="tid" name="tid" placeholder="For eksempel å finne vikar når noen er syke"></textarea><div class="sens">Ikke skriv helseopplysninger eller andre sensitive personopplysninger.</div></fieldset>
+
+<fieldset id="q-onsker"><label class="q" for="onsker">Hva ønsker dere at vi lager eller tilpasser for dere?</label><textarea id="onsker" name="onsker" placeholder="Funksjoner dere savner, også det som ikke var med i videoen"></textarea><div class="sens">Ikke skriv helseopplysninger eller andre sensitive personopplysninger.</div></fieldset>
+
+<fieldset id="q-test"><legend>Vil dere teste den første versjonen?</legend><div class="opts">
+<label><input type="radio" name="test" value="Ja, så snart som mulig">Ja, så snart som mulig</label><label><input type="radio" name="test" value="Kanskje">Kanskje</label><label><input type="radio" name="test" value="Ikke nå">Ikke nå</label></div><div class="err">Velg et svar.</div></fieldset>
+
+<fieldset id="q-kontakt"><label class="q" for="kontakt">Kontaktperson</label><input type="text" id="kontakt" name="kontakt" autocomplete="name"><div class="err">Skriv hvem vi kan kontakte.</div></fieldset>
+
+<fieldset id="q-telefon"><label class="q" for="telefon">Telefon <span class="hint" id="telHint">(valgfritt)</span></label><input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel"><div class="err">Skriv et telefonnummer, så vi kan avtale testen.</div></fieldset>
+
+<div id="sendWrap"><div class="bar" aria-hidden="true"><i></i></div><button type="submit" class="btn fill" id="send" style="width:100%">Send svar</button></div>
+<div id="fail" class="msg fail hide" role="alert" style="margin-top:14px">Noe gikk galt. Prøv igjen, eller svar på e-posten du fikk fra oss.</div>
+</form>
+</section>
+
+<section id="takk" class="hide">
+<h1>Takk for svarene!</h1>
+<div class="msg" role="status">Vi har fått svarene deres og tar kontakt.</div>
+<p style="margin-top:18px"><a href="./" style="color:var(--acc);font-weight:700">Se videoene om Pauserom igjen</a></p>
+</section>
+</div>
+
+<script>
+{
+const SCRIPT_URL = 'LIM_INN_WEB_APP_URL_HER'; // fra Apps Script: Distribuer → Web-app
+const q = new URLSearchParams(location.search);
+const k = (q.get('k') || '').toUpperCase();
+const $ = (id) => document.getElementById(id);
+const show = (id) => ['ja', 'skjema', 'takk'].forEach((s) => $(s).classList.toggle('hide', s !== id));
+const post = (data) => fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ k: k }, data)) }).then((r) => r.json());
+
+show(q.get('s') === 'ja' ? 'ja' : 'skjema');
+if (k) {
+  fetch(SCRIPT_URL + '?k=' + encodeURIComponent(k)).then((r) => r.json()).then((d) => {
+    if (d && d.klinikk) { if (!$('klinikk').value) $('klinikk').value = d.klinikk; $('jaH').textContent = 'Takk for interessen, ' + d.klinikk + '!'; }
+  }).catch(() => {});
+  if (q.get('s') === 'ja') post({ type: 'interesse' }).catch(() => {});
+}
+$('tilSkjema').addEventListener('click', () => { show('skjema'); history.replaceState(null, '', '?k=' + encodeURIComponent(k) + '&s=skjema'); scrollTo(0, 0); });
+
+const val = (n) => { const e = document.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ''; };
+const needPhone = () => val('test').indexOf('Ja') === 0;
+document.querySelectorAll('[name="test"]').forEach((r) => r.addEventListener('change', () => { $('telHint').textContent = needPhone() ? '' : '(valgfritt)'; check(false); }));
+const rules = [
+  ['q-klinikk', () => $('klinikk').value.trim() !== ''],
+  ['q-test', () => val('test') !== ''],
+  ['q-kontakt', () => $('kontakt').value.trim() !== ''],
+  ['q-telefon', () => !needPhone() || $('telefon').value.replace(/\D/g, '').length >= 8]
+];
+let tried = false;
+const check = (mark) => { let ok = true; rules.forEach(([id, fn]) => { const good = fn(); if (!good) ok = false; if (mark || tried) $(id).classList.toggle('bad', !good && (mark || $(id).classList.contains('bad'))); }); return ok; };
+$('f').addEventListener('input', () => { if (tried) check(false); });
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault(); tried = true;
+  if (!check(true)) { const first = document.querySelector('.bad'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  $('fail').classList.add('hide'); $('sendWrap').classList.add('busy'); $('send').disabled = true;
+  post({ type: 'svar', klinikk: $('klinikk').value, ansatte: val('ansatte'), bruker: val('bruker'), appnavn: $('appnavn').value, pris: val('pris'), tid: $('tid').value, onsker: $('onsker').value, test: val('test'), kontakt: $('kontakt').value, telefon: $('telefon').value })
+    .then((d) => { if (!d || !d.ok) throw new Error('nei'); show('takk'); scrollTo(0, 0); })
+    .catch(() => { $('fail').classList.remove('hide'); })
+    .finally(() => { $('sendWrap').classList.remove('busy'); $('send').disabled = false; });
+});
+}
+</script>
+</body>
+</html>
