@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pauserom – svar</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#F6F3EE;--card:#FFFFFF;--ink:#1F2421;--mut:#5E645F;--line:#E4DED3;--acc:#2F6B4F;--err:#B3261E}
@@ -12,10 +14,12 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{max-width:640px;margin:0 auto;padding:0 18px 48px}
-header{display:flex;align-items:center;gap:10px;padding:20px 0}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
-header b{font-size:21px;font-weight:800}
-header span{margin-left:auto;font-size:14px;font-weight:700;color:var(--acc);text-align:right}
+header.topp{display:flex;justify-content:center;padding:24px 0 18px;margin:0 -18px 6px;border-bottom:1px solid var(--line)}
+.merke{display:inline-flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+header.topp b{font-size:30px;font-weight:800;letter-spacing:-.3px;line-height:1}
+.skille{width:1px;height:34px;background:var(--line);filter:brightness(.85)}
+.motto{color:var(--acc);font-size:14px;font-weight:700;line-height:1.2}
 h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:6px 0 10px;font-weight:800}
 p{margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -44,7 +48,7 @@ textarea{min-height:110px;resize:vertical}
 </head>
 <body>
 <div class="wrap">
-<header><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"></path></svg></span><b>Pauserom</b><span>En app laget for tannklinikker</span></header>
+<header class="topp"><div class="merke"><span class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"></path></svg></span><b>Pauserom</b><span class="skille" aria-hidden="true"></span><span class="motto">En app laget<br>for tannklinikker</span></div></header>
 
 <section id="ja" class="hide">
 <h1 id="jaH">Takk for interessen!</h1>
@@ -81,7 +85,7 @@ textarea{min-height:110px;resize:vertical}
 
 <fieldset id="q-kontakt"><label class="q" for="kontakt">Kontaktperson</label><input type="text" id="kontakt" name="kontakt" autocomplete="name"><div class="err">Skriv hvem vi kan kontakte.</div></fieldset>
 
-<fieldset id="q-telefon"><label class="q" for="telefon">Telefon <span class="hint" id="telHint">(valgfritt)</span></label><input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel"><div class="err">Skriv et telefonnummer, så vi kan avtale testen.</div></fieldset>
+<fieldset id="q-telefon"><label class="q" for="telefon">Telefon</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" placeholder="8 siffer"><div class="err">Skriv et norsk telefonnummer med 8 siffer.</div></fieldset>
 
 <div id="sendWrap"><div class="bar" aria-hidden="true"><i></i></div><button type="submit" class="btn fill" id="send" style="width:100%">Send svar</button></div>
 <div id="fail" class="msg fail hide" role="alert" style="margin-top:14px">Noe gikk galt. Prøv igjen, eller svar på e-posten du fikk fra oss.</div>
@@ -118,13 +122,13 @@ if (k) {
 $('tilSkjema').addEventListener('click', () => { visSkjema(); history.replaceState(null, '', '?k=' + encodeURIComponent(k) + '&s=skjema'); scrollTo(0, 0); });
 
 const val = (n) => { const e = document.querySelector('[name="' + n + '"]:checked'); return e ? e.value : ''; };
-const needPhone = () => val('test').indexOf('Ja') === 0;
-document.querySelectorAll('[name="test"]').forEach((r) => r.addEventListener('change', () => { $('telHint').textContent = needPhone() ? '' : '(valgfritt)'; check(false); }));
+const norskTlf = (v) => { let d = v.replace(/[\s.\-()]/g, ''); if (/^(\+47|0047)/.test(d)) d = d.replace(/^(\+47|0047)/, ''); return /^[2-9]\d{7}$/.test(d) ? d : ''; };
+document.querySelectorAll('[name="test"]').forEach((r) => r.addEventListener('change', () => check(false)));
 const rules = [
   ['q-klinikk', () => $('klinikk').value.trim() !== ''],
   ['q-test', () => val('test') !== ''],
   ['q-kontakt', () => $('kontakt').value.trim() !== ''],
-  ['q-telefon', () => !needPhone() || $('telefon').value.replace(/\D/g, '').length >= 8]
+  ['q-telefon', () => norskTlf($('telefon').value) !== '']
 ];
 let tried = false;
 const check = (mark) => { let ok = true; rules.forEach(([id, fn]) => { const good = fn(); if (!good) ok = false; if (mark || tried) $(id).classList.toggle('bad', !good && (mark || $(id).classList.contains('bad'))); }); return ok; };
@@ -133,7 +137,7 @@ $('f').addEventListener('submit', (e) => {
   e.preventDefault(); tried = true;
   if (!check(true)) { const first = document.querySelector('.bad'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   $('fail').classList.add('hide'); $('sendWrap').classList.add('busy'); $('send').disabled = true;
-  post({ type: 'svar', klinikk: $('klinikk').value, ansatte: val('ansatte'), bruker: val('bruker'), appnavn: $('appnavn').value, pris: val('pris'), tid: $('tid').value, onsker: $('onsker').value, test: val('test'), kontakt: $('kontakt').value, telefon: $('telefon').value })
+  post({ type: 'svar', klinikk: $('klinikk').value, ansatte: val('ansatte'), bruker: val('bruker'), appnavn: $('appnavn').value, pris: val('pris'), tid: $('tid').value, onsker: $('onsker').value, test: val('test'), kontakt: $('kontakt').value.trim().replace(/\s+/g, ' '), telefon: norskTlf($('telefon').value) })
     .then((d) => { if (!d || !d.ok) throw new Error('nei'); show('takk'); scrollTo(0, 0); })
     .catch(() => { $('fail').classList.remove('hide'); })
     .finally(() => { $('sendWrap').classList.remove('busy'); $('send').disabled = false; });

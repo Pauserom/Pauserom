@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pauserom – demo</title>
 <meta name="claude:search" content="Demoside for Pauserom, en app laget for tannklinikker. Siden har en kort salgsvideo og en lengre video der appen vises i bruk, med kapittelknapper for leder, eksterne, sekretær, tannlege og det sosiale. Lys, varm side med grønn logo.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F6F3EE,#16201B);--card:light-dark(#FFFFFF,#1F2B25);--ink:light-dark(#1F2421,#EEF1EC);--mut:light-dark(#5E645F,#A9B3AC);--line:light-dark(#E4DED3,#2E3B34);--acc:#2F6B4F;--accInk:light-dark(#2F6B4F,#8FCBA9)}
@@ -18,16 +20,18 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:22px;background:#
 </head>
 <body>
 <style>
-header{padding:22px 0;display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
-header b{font-size:22px;font-weight:800}
+header.topp{display:flex;justify-content:center;padding:24px 0 18px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.merke{display:inline-flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+header.topp b{font-size:30px;font-weight:800;letter-spacing:-.3px;line-height:1}
+.skille{width:1px;height:34px;background:var(--line);filter:brightness(.85)}
+.motto{color:light-dark(#2F6B4F,#8FCBA9);font-size:14px;font-weight:700;line-height:1.2}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:8px 0 10px;letter-spacing:-.5px}
 .lead{font-size:21px;color:var(--mut);margin:0 0 26px;font-weight:600}
 </style>
 <div class="wrap">
-<header><span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"></path></svg></span><b>Pauserom</b></header>
-<h1>En app laget for tannklinikker</h1>
-<p class="lead">Alt på jobben, samlet i én app.</p>
+<header class="topp"><div class="merke"><span class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"></path></svg></span><b>Pauserom</b><span class="skille" aria-hidden="true"></span><span class="motto">En app laget<br>for tannklinikker</span></div></header>
+<h1>Alt på jobben, samlet i én app.</h1>
 <video id="kort" controls playsinline preload="metadata" poster="poster-kort.jpg"><source src="pauserom-kort.mp4" type="video/mp4"></video>
 <p style="margin:10px 0 0;font-size:14px;color:var(--mut)">Ett minutt. Videoene har ingen lyd, så de kan ses hvor som helst. Alle navn i appen er oppdiktet.</p>
 </div>
@@ -67,6 +71,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 6px;font-weight:8
 <h2>Prøv Pauserom gratis</h2>
 <p>Appen tilpasses klinikken din, med egen logo og farge og funksjonene dere trenger. Svar på e-posten du fikk fra oss, så setter vi opp en egen demo for dere.</p>
 </div></section>
+<p class="wrap" style="font-size:13px;color:var(--mut,#5E645F);margin:18px auto 28px">Vi registrerer om lenken fra e-posten er åpnet, for å vite om informasjonen nådde frem.</p>
 
 <script>
 {
@@ -91,6 +96,20 @@ const mark = () => {
   chap.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', String(i === cur)));
 };
 v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark);
+}
+</script>
+<script>
+{
+const URL = 'https://script.google.com/macros/s/AKfycbxIZ-I2HkU2ZPflPXI1icvp9q8kXw15aDqI38sSdasUv_6olKbrAyTx8-X1QijLQbqFVA/exec';
+const k = (new URLSearchParams(location.search).get('k') || '').toUpperCase();
+if (/^K[0-9A-F]{8}$/.test(k)) {
+  const send = (h) => { try { fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'hendelse', k: k, h: h }), keepalive: true }).catch(() => {}); } catch (e) {} };
+  send('demo');
+  [['kort', 'kort'], ['vid', 'lang']].forEach(([id, h]) => {
+    const el = document.getElementById(id); let done = false;
+    if (el) el.addEventListener('timeupdate', () => { if (!done && el.duration && el.currentTime > el.duration / 2) { done = true; send(h); } });
+  });
+}
 }
 </script>
 </body>
