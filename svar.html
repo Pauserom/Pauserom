@@ -109,15 +109,16 @@ const $ = (id) => document.getElementById(id);
 const show = (id) => ['ja', 'skjema', 'takk'].forEach((s) => $(s).classList.toggle('hide', s !== id));
 const post = (data) => fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ k: k }, data)) }).then((r) => r.json());
 
+const automatisk = (() => { try { const n = 'pauserom:' + location.pathname + ':auto', x = sessionStorage.getItem(n); sessionStorage.removeItem(n); return !!x; } catch (e) { return false; } })();
 const hendelse = (h) => post({ type: 'hendelse', h: h }).catch(() => {});
-let skjemaLogget = false;
+let skjemaLogget = automatisk;
 const visSkjema = () => { show('skjema'); if (!skjemaLogget && k) { skjemaLogget = true; hendelse('skjema'); } };
 if (q.get('s') === 'ja') show('ja'); else visSkjema();
 if (k) {
   fetch(SCRIPT_URL + '?k=' + encodeURIComponent(k)).then((r) => r.json()).then((d) => {
     if (d && d.klinikk) { if (!$('klinikk').value) $('klinikk').value = d.klinikk; $('jaH').textContent = 'Takk for interessen, ' + d.klinikk + '!'; }
   }).catch(() => {});
-  if (q.get('s') === 'ja') post({ type: 'interesse' }).catch(() => {});
+  if (q.get('s') === 'ja' && !automatisk) post({ type: 'interesse' }).catch(() => {});
 }
 $('tilSkjema').addEventListener('click', () => { visSkjema(); history.replaceState(null, '', '?k=' + encodeURIComponent(k) + '&s=skjema'); scrollTo(0, 0); });
 
@@ -142,6 +143,39 @@ $('f').addEventListener('submit', (e) => {
     .catch(() => { $('fail').classList.remove('hide'); })
     .finally(() => { $('sendWrap').classList.remove('busy'); $('send').disabled = false; });
 });
+}
+</script>
+<script>
+{
+// Ser etter ny versjon hvert 3. minutt og når siden hentes frem igjen. Laster på nytt først når ingen er midt i noe.
+const KEY = 'pauserom:' + location.pathname;
+const mem = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+const lastet = Date.parse(document.lastModified);
+let skjemaRort = false;
+document.getElementById('f').addEventListener('input', () => { skjemaRort = true; });
+let brukt = 0, ny = 0, holder = false;
+const rort = () => { brukt = Date.now(); if (parent !== window) try { parent.postMessage('pauserom-brukt', location.origin); } catch (e) {} };
+['pointerdown', 'keydown', 'wheel', 'touchmove', 'input'].forEach((t) => addEventListener(t, rort, { passive: true, capture: true }));
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'pauserom-brukt') brukt = Date.now(); });
+const opptatt = () => { return skjemaRort || !document.getElementById('takk').classList.contains('hide'); };
+const bytt = async () => {
+  if (!ny || holder || opptatt() || (!document.hidden && Date.now() - brukt < 45000)) return;
+  holder = true;
+  try { await fetch(location.href.split('#')[0], { cache: 'reload' }); mem(KEY + ':ny', String(ny)); mem(KEY + ':auto', '1'); location.reload(); } catch (e) { holder = false; }
+};
+const sjekk = async () => {
+  try {
+    const r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' });
+    const t = Date.parse(r.headers.get('last-modified') || '');
+    if (r.ok && t > lastet + 1500 && mem(KEY + ':ny') !== String(t)) ny = t;
+  } catch (e) {}
+  bytt();
+};
+if (location.protocol.indexOf('http') === 0) {
+  setTimeout(sjekk, 5000); setInterval(sjekk, 180000); setInterval(bytt, 10000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) bytt(); else sjekk(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) sjekk(); });
+}
 }
 </script>
 </body>

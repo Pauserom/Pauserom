@@ -31,7 +31,27 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:8px 0 
 </style>
 <div class="wrap">
 <header class="topp"><div class="merke"><span class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M9 3c-.6 1 .6 2 0 3M12.5 3c-.6 1 .6 2 0 3"></path></svg></span><b>Pauserom</b><span class="skille" aria-hidden="true"></span><span class="motto">En app laget<br>for tannklinikker</span></div></header>
-<h1>Alt på jobben, samlet i én app.</h1>
+<style>
+.pk{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px 0 28px;border-radius:28px;background:#2F6B4F;color:#fff;font-size:19px;font-weight:800;text-decoration:none}
+.pk2{font-size:17px;font-weight:800;color:var(--accInk);text-underline-offset:4px}
+.akt{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+
+.h2{display:grid;grid-template-columns:1fr auto;gap:40px 64px;align-items:center;background:light-dark(#DDEAE2,#21382D);border-radius:32px;padding:0 72px 0 56px;margin:26px 0 44px;padding-block:36px;overflow:clip}
+.h2 h1{font-size:clamp(38px,5vw,62px);margin:0 0 16px;text-wrap:balance}.h2 p{font-size:20px;line-height:1.5;margin:0 0 28px;max-width:34ch;color:light-dark(#3F5348,#C3D2C9)}
+.tlf{width:296px;height:640px;border-radius:44px;background:#17211C;padding:9px;box-shadow:0 30px 60px rgba(23,50,36,.28);height:620px}.tlf div{width:278px;height:602px;border-radius:36px;overflow:hidden;background:#F6F3EE}.tlf iframe{width:390px;height:844px;border:0;transform:scale(.7128);transform-origin:0 0}
+.flm{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 14px;line-height:1.15}
+@media(max-width:760px){
+.h2{grid-template-columns:1fr;height:auto;padding:30px 24px 0;overflow:hidden;margin:16px 0 34px;gap:26px;border-radius:28px;justify-items:start}.h2 .pk{width:100%}.h2 p{margin-bottom:22px;font-size:18px}.tlf{margin:0 auto;height:330px;border-radius:44px 44px 0 0;padding-bottom:0;box-shadow:none}.tlf iframe{pointer-events:none}.tlf div{height:321px;border-radius:36px 36px 0 0}}
+</style><style>.pk{padding:0 28px 0 24px;gap:10px}.fri{font-size:16px!important;max-width:none!important;margin:14px 0 24px!important}.side{display:flex;flex-direction:column;align-items:center;gap:14px}.side span{font-size:16px;font-weight:800;color:var(--accInk)}@media(max-width:760px){.side{width:100%}.side span{display:none}.fri{margin:12px 0 18px!important;font-size:15px!important}.h2 .pk{padding:0 14px;font-size:18px;white-space:nowrap}}</style>
+<div class="h2"><div><h1>Alt på jobben, samlet i én app.</h1><p>Se hvordan den er å bruke for leder, tannlege og sekretær.</p><a class="pk" id="demoLenke" href="app.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.500a1.750 1.750 0 0 1 3.500 0V11M12.500 10.500a1.600 1.600 0 0 1 3.200 0V12M15.700 11.500a1.600 1.600 0 0 1 3.200 0V15a6 6 0 0 1-6 6h-1.200a6 6 0 0 1-4.800-2.400L4.300 15.200a1.700 1.700 0 0 1 2.600-2.100L9 15"/></svg>Trykk deg rundt i demoen</a><p class="fri">Bare en demo, uten innlogging eller bestilling.</p><a class="pk2" href="#kort">Se filmen, 1 minutt</a></div><div class="side"><div class="tlf"><div><iframe id="demoRamme" title="Demo av Pauserom"></iframe><a class="over" id="demoOver" href="app.html" aria-label="Åpne demoen" tabindex="-1"></a></div></div><span>Du kan trykke rett på telefonen</span></div></div><h2 class="flm">Se filmen, 1 minutt</h2><style>.tlf{position:relative}.over{display:none}@media(max-width:760px){.over{display:block;position:absolute;inset:0}}@media(min-width:761px) and (max-width:1020px){.h2{padding-inline:36px;gap:28px}}</style>
+<script>
+{
+const k = (new URLSearchParams(location.search).get('k') || '').toUpperCase();
+const kk = /^K[0-9A-F]{8}$/.test(k) ? 'k=' + k : '';
+['demoLenke', 'demoOver'].forEach((id) => { document.getElementById(id).href = 'app.html' + (kk ? '?' + kk : ''); });
+document.getElementById('demoRamme').src = 'app.html?inni=1' + (kk ? '&' + kk : '');
+}
+</script>
 <video id="kort" controls playsinline preload="metadata" poster="poster-kort.jpg"><source src="pauserom-kort.mp4" type="video/mp4"></video>
 <p style="margin:10px 0 0;font-size:14px;color:var(--mut)">Ett minutt. Videoene har ingen lyd, så de kan ses hvor som helst. Alle navn i appen er oppdiktet.</p>
 </div>
@@ -100,15 +120,47 @@ v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark);
 </script>
 <script>
 {
+const automatisk = (() => { try { const n = 'pauserom:' + location.pathname + ':auto', x = sessionStorage.getItem(n); sessionStorage.removeItem(n); return !!x; } catch (e) { return false; } })();
 const URL = 'https://script.google.com/macros/s/AKfycbxIZ-I2HkU2ZPflPXI1icvp9q8kXw15aDqI38sSdasUv_6olKbrAyTx8-X1QijLQbqFVA/exec';
 const k = (new URLSearchParams(location.search).get('k') || '').toUpperCase();
 if (/^K[0-9A-F]{8}$/.test(k)) {
   const send = (h) => { try { fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'hendelse', k: k, h: h }), keepalive: true }).catch(() => {}); } catch (e) {} };
-  send('demo');
+  if (!automatisk) send('demo');
   [['kort', 'kort'], ['vid', 'lang']].forEach(([id, h]) => {
     const el = document.getElementById(id); let done = false;
     if (el) el.addEventListener('timeupdate', () => { if (!done && el.duration && el.currentTime > el.duration / 2) { done = true; send(h); } });
   });
+}
+}
+</script>
+<script>
+{
+// Ser etter ny versjon hvert 3. minutt og når siden hentes frem igjen. Laster på nytt først når ingen er midt i noe.
+const KEY = 'pauserom:' + location.pathname;
+const mem = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+const lastet = Date.parse(document.lastModified);
+let brukt = 0, ny = 0, holder = false;
+const rort = () => { brukt = Date.now(); if (parent !== window) try { parent.postMessage('pauserom-brukt', location.origin); } catch (e) {} };
+['pointerdown', 'keydown', 'wheel', 'touchmove', 'input'].forEach((t) => addEventListener(t, rort, { passive: true, capture: true }));
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'pauserom-brukt') brukt = Date.now(); });
+const opptatt = () => { return [...document.querySelectorAll('video')].some((v) => !v.paused && !v.ended); };
+const bytt = async () => {
+  if (!ny || holder || opptatt() || (!document.hidden && Date.now() - brukt < 45000)) return;
+  holder = true;
+  try { await fetch(location.href.split('#')[0], { cache: 'reload' }); mem(KEY + ':ny', String(ny)); mem(KEY + ':auto', '1'); location.reload(); } catch (e) { holder = false; }
+};
+const sjekk = async () => {
+  try {
+    const r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' });
+    const t = Date.parse(r.headers.get('last-modified') || '');
+    if (r.ok && t > lastet + 1500 && mem(KEY + ':ny') !== String(t)) ny = t;
+  } catch (e) {}
+  bytt();
+};
+if (location.protocol.indexOf('http') === 0) {
+  setTimeout(sjekk, 5000); setInterval(sjekk, 180000); setInterval(bytt, 10000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) bytt(); else sjekk(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) sjekk(); });
 }
 }
 </script>
